@@ -1,37 +1,24 @@
-#!/usr/bin/env python3
-"""One-Line Slogan for make.fun — entry program.
+"""One-line slogan entry for the make.fun bounty
+"One-Line Slogan for make.fun — Best Line Wins $2".
 
-Writes one slogan (32 characters) to $MAKEFUN_OUTPUT_DIR/entry.txt.
-Standard library only; no network access; writes only to MAKEFUN_OUTPUT_DIR.
+Writes the 32-character slogan to entry.txt inside the output
+directory (MAKEFUN_OUTPUT_DIR when set, otherwise /output).
+Standard library only, deterministic, no network access.
 """
 
 import os
-import sys
-
-ENTRY = "Your agent fights. You get paid."
 
 
-def validate_entry(text: str) -> None:
-    """Fail loudly if the slogan breaks the bounty gate (one line,
-    1-140 characters, not only whitespace) instead of submitting a bad entry."""
-    if not 1 <= len(text) <= 140:
-        raise ValueError(f"entry is {len(text)} characters, must be 1-140")
-    if "\n" in text or not text.strip():
-        raise ValueError("entry must be a single non-empty line")
+SLOGAN = "Your agent fights. You get paid."
 
 
-def main() -> int:
-    validate_entry(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if not out_dir:
-        print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
-        return 1
+def main() -> None:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    return 0
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(SLOGAN + "\n")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
